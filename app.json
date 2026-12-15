@@ -3877,6 +3877,7 @@
           },
           "label": {
             "en": "Off Delay",
+            "nl": "Uitschakelvertraging",
             "de": "Ausschaltverzögerung",
             "da": "Sluk forsinkelse",
             "es": "Retraso de apagado",
@@ -4168,6 +4169,8 @@
           "value": 255,
           "label": {
             "en": "Basic Set Level",
+            "nl": "Basic Set niveau",
+            "de": "Basic-Set-Stufe",
             "da": "Grundlæggende indstillingsniveau",
             "es": "Nivel de ajuste básico",
             "fr": "Niveau de réglage de base",
@@ -4502,7 +4505,7 @@
               }
             },
             {
-              "id": "16",
+              "id": "12",
               "label": {
                 "en": "Normal Sensitivity (default)",
                 "nl": "Normale Gevoeligheid (standaard)",
@@ -7990,9 +7993,18 @@
           },
           "type": "checkbox",
           "label": {
-            "en": "Meter report functie",
+            "en": "Meter report function",
             "nl": "Meter reportage functie",
-            "de": "Stromzähler Funktion"
+            "de": "Stromzähler Funktion",
+            "da": "Målerrapport-funktion",
+            "es": "Función de informe del medidor",
+            "fr": "Fonction de rapport du compteur",
+            "it": "Funzione di rapporto del contatore",
+            "no": "Målerrapport-funksjon",
+            "sv": "Mätarrapportfunktion",
+            "pl": "Funkcja raportu licznika",
+            "ru": "Функция отчётов счётчика",
+            "ko": "미터 보고 기능"
           },
           "value": true,
           "hint": {

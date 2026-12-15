@@ -13,6 +13,7 @@
     },
     "label": {
       "en": "Off Delay",
+      "nl": "Uitschakelvertraging",
       "de": "Ausschaltverzögerung",
       "da": "Sluk forsinkelse",
       "es": "Retraso de apagado",
@@ -304,6 +305,8 @@
     "value": 255,
     "label": {
       "en": "Basic Set Level",
+      "nl": "Basic Set niveau",
+      "de": "Basic-Set-Stufe",
       "da": "Grundlæggende indstillingsniveau",
       "es": "Nivel de ajuste básico",
       "fr": "Niveau de réglage de base",
