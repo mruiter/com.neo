@@ -13,7 +13,7 @@ class KeyFob_RS01Z extends LoggingZwaveDevice {
     // register device capabilities
     this.registerCapability('measure_battery', 'BATTERY');
 
-    this.registerCapability('alarm_sos', 'NOTIFICATION', {
+    this.registerCapability('alarm_emergency', 'NOTIFICATION', {
       get: 'NOTIFICATION_GET',
       getOpts: {
         getOnOnline: true,

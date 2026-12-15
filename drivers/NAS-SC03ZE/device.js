@@ -23,7 +23,7 @@ class WallSwitchDual_SC03ZE extends LoggingZwaveDevice {
     let SC03ZE_LED_mode_run_listener = async (args) => {
       try {
         this.log('FlowCardAction Set Led Mode to: ', args.backlight);
-        await this.configurationSet({
+        await args.device.configurationSet({
           id: 'backlight'
         }, args.backlight);
         return true;

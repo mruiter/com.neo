@@ -1,6 +1,7 @@
 'use strict';
 
 const LoggingZwaveDevice = require('../../lib/LoggingZwaveDevice');
+const luminanceOpts = require('../../lib/luminance');
 
 class MultiSensor_PD03Z extends LoggingZwaveDevice {
   async onNodeInit() {
@@ -23,7 +24,7 @@ class MultiSensor_PD03Z extends LoggingZwaveDevice {
     this.registerCapability('alarm_motion', 'NOTIFICATION');
     this.registerCapability('alarm_tamper', 'NOTIFICATION');
     this.registerCapability('measure_temperature', 'SENSOR_MULTILEVEL');
-    this.registerCapability('measure_luminance', 'SENSOR_MULTILEVEL');
+    this.registerCapability('measure_luminance', 'SENSOR_MULTILEVEL', luminanceOpts);
     this.registerCapability('measure_humidity', 'SENSOR_MULTILEVEL');
   }
 }

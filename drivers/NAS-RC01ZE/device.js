@@ -3,7 +3,7 @@
 const LoggingZwaveDevice = require('../../lib/LoggingZwaveDevice');
 
 class KeyFob_RC01Z extends LoggingZwaveDevice {
-  async onMeshInit() {
+  async onNodeInit() {
     let PreviousSequenceNo = 'empty';
 
     // enable debugging

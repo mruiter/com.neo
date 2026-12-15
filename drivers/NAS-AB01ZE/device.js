@@ -77,9 +77,9 @@ class Siren_AB01Z extends LoggingZwaveDevice {
       });
     }
 
-    const setConfig = async (id, value, label) => {
+    const setConfig = async (device, id, value, label) => {
       try {
-        await this.configurationSet({ id }, value);
+        await device.configurationSet({ id }, value);
         return true;
       } catch (err) {
         this.error(`failed_to_set_${label}`, err);
@@ -90,7 +90,7 @@ class Siren_AB01Z extends LoggingZwaveDevice {
     const registerConfigAction = (cardId, configId, argKey, label) =>
       registerActionCard(
         cardId,
-        args => setConfig(configId, args[argKey], label),
+        args => setConfig(args.device, configId, args[argKey], label),
         cardId,
       );
 
