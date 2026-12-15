@@ -11,8 +11,8 @@ class Repeater_RE01Z extends LoggingZwaveDevice {
     // this.printNode();
 
     // register device capabilities
-	this.registerCapability('measure_temperature', 'SENSOR_MULTILEVEL');
-	this.registerCapability('measure_humidity', 'SENSOR_MULTILEVEL');
+    this.registerCapability('measure_temperature', 'SENSOR_MULTILEVEL');
+    this.registerCapability('measure_humidity', 'SENSOR_MULTILEVEL');
   }
 }
 module.exports = Repeater_RE01Z;

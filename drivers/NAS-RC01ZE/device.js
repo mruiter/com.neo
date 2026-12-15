@@ -3,7 +3,7 @@
 const LoggingZwaveDevice = require('../../lib/LoggingZwaveDevice');
 
 class KeyFob_RC01Z extends LoggingZwaveDevice {
-  async onMeshInit() {
+  async onNodeInit() {
     let PreviousSequenceNo = 'empty';
 
     // enable debugging
@@ -24,7 +24,7 @@ class KeyFob_RC01Z extends LoggingZwaveDevice {
         'Notification Type': 'Emergency',
       }),
       report: 'NOTIFICATION_REPORT',
-      reportParser: report => {
+      reportParser: (report) => {
         if (report && report['Notification Type'] === 'Emergency') {
           if (report['Event'] === 1) {
             this.emit('EmergencyTrigger');
@@ -33,9 +33,8 @@ class KeyFob_RC01Z extends LoggingZwaveDevice {
           if (report['Event'] === 0) return false;
         }
         return null;
-      }
+      },
     });
-
 
     // Register Flow card trigger
     const EmergencyFlowTrigger = this.homey.flow.getDeviceTriggerCard('alarm_emergency');
@@ -55,19 +54,18 @@ class KeyFob_RC01Z extends LoggingZwaveDevice {
     } else this.error('missing_alarm_emergency_card_in_manifest');
 
     // define and register FlowCardTriggers
-	const triggerRC_scene = this.homey.flow
+    const triggerRC_scene = this.homey.flow
       .getDeviceTriggerCard('RC_scene')
       .registerRunListener((args, state) => {
         return Promise.resolve(args.button === state.button && args.scene === state.scene);
       });
 
-
     // register a report listener
     this.registerReportListener('CENTRAL_SCENE', 'CENTRAL_SCENE_NOTIFICATION', (rawReport, parsedReport) => {
-      if (rawReport.hasOwnProperty('Properties1') &&
-        rawReport.Properties1.hasOwnProperty('Key Attributes') &&
-        rawReport.hasOwnProperty('Scene Number') &&
-        rawReport.hasOwnProperty('Sequence Number')) {
+      if ('Properties1' in rawReport
+        && 'Key Attributes' in rawReport.Properties1
+        && 'Scene Number' in rawReport
+        && 'Sequence Number' in rawReport) {
         if (rawReport['Sequence Number'] !== PreviousSequenceNo) {
           const remoteValue = {
             button: rawReport['Scene Number'].toString(),

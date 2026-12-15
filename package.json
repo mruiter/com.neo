@@ -1,6 +1,6 @@
 {
   "name": "com.neo",
-  "version": "3.0.0",
+  "version": "3.0.18",
   "description": "This app adds support for the Z-wave devices made by Coolcam NEO(http://www.szneo.com/).",
   "main": "app.js",
   "requires": true,
@@ -8,8 +8,8 @@
     "homey-zwavedriver": "^2.1.0"
   },
   "devDependencies": {
-    "eslint": "^9.33.0",
-    "eslint-config-athom": "^2.1.0"
+    "eslint": "^8.57.1",
+    "eslint-config-athom": "^4.0.2"
   },
   "scripts": {
     "run": "homeyConfig compose && athom project --run",

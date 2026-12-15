@@ -13,18 +13,18 @@ class WallSwitchDual_SC03ZE extends LoggingZwaveDevice {
 
     // register device capabilities
     this.registerCapability('onoff', 'SWITCH_BINARY');
-    this.registerReportListener('BASIC', 'BASIC_SET', report => {
-      if (report && report.hasOwnProperty('Value')) {
+    this.registerReportListener('BASIC', 'BASIC_SET', (report) => {
+      if (report && 'Value' in report) {
         this.setCapabilityValue('onoff', report.Value === 255).catch(this.error);
       }
     });
 
-    //===== Led On/Off
-    let SC03ZE_LED_mode_run_listener = async (args) => {
+    //= ==== Led On/Off
+    const SC03ZE_LED_mode_run_listener = async (args) => {
       try {
         this.log('FlowCardAction Set Led Mode to: ', args.backlight);
-        await this.configurationSet({
-          id: 'backlight'
+        await args.device.configurationSet({
+          id: 'backlight',
         }, args.backlight);
         return true;
       } catch (err) {

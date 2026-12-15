@@ -16,7 +16,7 @@ class Siren_AB01Z extends LoggingZwaveDevice {
     this.registerCapability('measure_battery', 'BATTERY', {
       getOpts: {
         getOnOnline: true,
-      }
+      },
     });
     this.registerCapability('alarm_siren', 'NOTIFICATION', {
       get: 'NOTIFICATION_GET',
@@ -28,7 +28,7 @@ class Siren_AB01Z extends LoggingZwaveDevice {
         'Notification Type': 'Siren',
       }),
       report: 'NOTIFICATION_REPORT',
-      reportParser: report => {
+      reportParser: (report) => {
         if (report?.['Notification Type'] === 'Siren') {
           if (report['Event'] === 1) {
             this.emit('SirenTrigger');
@@ -37,7 +37,7 @@ class Siren_AB01Z extends LoggingZwaveDevice {
           if (report['Event'] === 0) return false;
         }
         return null;
-      }
+      },
     });
 
     const registerActionCard = (cardId, runListener, manifestLabel = cardId) => {
@@ -50,7 +50,7 @@ class Siren_AB01Z extends LoggingZwaveDevice {
       return card;
     };
 
-    registerActionCard('AB01ZE_alarm_state', async args => {
+    registerActionCard('AB01ZE_alarm_state', async (args) => {
       try {
         const result = await args.device.node.CommandClass
           .COMMAND_CLASS_SWITCH_BINARY.SWITCH_BINARY_SET({
@@ -77,9 +77,9 @@ class Siren_AB01Z extends LoggingZwaveDevice {
       });
     }
 
-    const setConfig = async (id, value, label) => {
+    const setConfig = async (device, id, value, label) => {
       try {
-        await this.configurationSet({ id }, value);
+        await device.configurationSet({ id }, value);
         return true;
       } catch (err) {
         this.error(`failed_to_set_${label}`, err);
@@ -87,12 +87,11 @@ class Siren_AB01Z extends LoggingZwaveDevice {
       }
     };
 
-    const registerConfigAction = (cardId, configId, argKey, label) =>
-      registerActionCard(
-        cardId,
-        args => setConfig(configId, args[argKey], label),
-        cardId,
-      );
+    const registerConfigAction = (cardId, configId, argKey, label) => registerActionCard(
+      cardId,
+      (args) => setConfig(args.device, configId, args[argKey], label),
+      cardId,
+    );
 
     registerConfigAction('AB01ZE_alarm_mode', 'alarmordoorbell', 'alarm_mode', 'alarm_mode');
     registerConfigAction('AB01ZE_alarm_tune', 'alarmtune', 'alarm_tune', 'alarm_tune');

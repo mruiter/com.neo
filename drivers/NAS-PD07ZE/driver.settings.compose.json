@@ -314,5 +314,47 @@
       "ru": "Интервал времени для измерения света, температуры и влажности датчика. Чем выше значение, тем дольше срок службы батареи. 0 – отчеты выключены(по умолчанию: 180 [s], диапазон: 0 - 30000 [s])",
       "ko": "조명, 온도 및 습도 센서 측정 시간 간격입니다. 값이 높을수록 배터리 수명이 길어집니다. 0은 보고서가 꺼짐(기본값: 180 [초], 범위: 0 - 30000 [초])"
     }
+  },
+  {
+    "id": "luminance_report_threshold",
+    "zwave": {
+      "index": 11,
+      "size": 1,
+      "signed": false
+    },
+    "type": "number",
+    "attr": {
+      "min": 0,
+      "max": 120
+    },
+    "label": {
+      "en": "Luminance change report threshold (lux)",
+      "nl": "Lichtsterkte rapportagedrempel (lux)",
+      "de": "Helligkeitsänderung Meldeschwelle (lux)",
+      "da": "Rapporteringstærskel for lysændring (lux)",
+      "es": "Umbral de informe de cambio de luminancia (lux)",
+      "fr": "Seuil de rapport de variation de luminosité (lux)",
+      "it": "Soglia di segnalazione variazione luminosità (lux)",
+      "no": "Rapporteringsterskel for lysendring (lux)",
+      "sv": "Rapporteringströskel för ljusändring (lux)",
+      "pl": "Próg raportowania zmiany natężenia światła (lux)",
+      "ru": "Порог отчёта об изменении освещённости (люкс)",
+      "ko": "조도 변화 보고 임계값 (lux)"
+    },
+    "value": 50,
+    "hint": {
+      "en": "Send a luminance report when the light level changes by this many lux. 0 disables change reports. (default: 50, range: 0 - 120)",
+      "nl": "Stuur een lichtsterkte-rapport als het licht zoveel lux verandert. 0 schakelt deze rapporten uit. (standaard: 50, bereik: 0 - 120)",
+      "de": "Helligkeitsbericht senden, wenn sich die Helligkeit um so viele Lux ändert. 0 deaktiviert. (Standard: 50, Bereich: 0 - 120)",
+      "da": "Send en lysrapport, når lysniveauet ændres med så mange lux. 0 deaktiverer. (standard: 50, område: 0 - 120)",
+      "es": "Enviar un informe de luminancia cuando la luz cambie esta cantidad de lux. 0 lo desactiva. (predeterminado: 50, rango: 0 - 120)",
+      "fr": "Envoyer un rapport de luminosité lorsque la lumière change de ce nombre de lux. 0 désactive. (par défaut : 50, plage : 0 - 120)",
+      "it": "Invia un rapporto di luminosità quando la luce cambia di questi lux. 0 disattiva. (predefinito: 50, intervallo: 0 - 120)",
+      "no": "Send en lysrapport når lysnivået endres med så mange lux. 0 deaktiverer. (standard: 50, område: 0 - 120)",
+      "sv": "Skicka en ljusrapport när ljusnivån ändras med så många lux. 0 inaktiverar. (standard: 50, intervall: 0 - 120)",
+      "pl": "Wyślij raport natężenia światła, gdy zmieni się ono o tyle luksów. 0 wyłącza. (domyślnie: 50, zakres: 0 - 120)",
+      "ru": "Отправлять отчёт об освещённости при изменении на указанное число люкс. 0 отключает. (по умолчанию: 50, диапазон: 0 - 120)",
+      "ko": "조도가 이 값(lux)만큼 변하면 보고합니다. 0은 비활성화합니다. (기본값: 50, 범위: 0 - 120)"
+    }
   }
 ]

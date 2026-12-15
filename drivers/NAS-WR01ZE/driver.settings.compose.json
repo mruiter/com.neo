@@ -44,9 +44,18 @@
     },
     "type": "checkbox",
     "label": {
-      "en": "Meter report functie",
+      "en": "Meter report function",
       "nl": "Meter reportage functie",
-      "de": "Stromzähler Funktion"
+      "de": "Stromzähler Funktion",
+      "da": "Målerrapport-funktion",
+      "es": "Función de informe del medidor",
+      "fr": "Fonction de rapport du compteur",
+      "it": "Funzione di rapporto del contatore",
+      "no": "Målerrapport-funksjon",
+      "sv": "Mätarrapportfunktion",
+      "pl": "Funkcja raportu licznika",
+      "ru": "Функция отчётов счётчика",
+      "ko": "미터 보고 기능"
     },
     "value": true,
     "hint": {

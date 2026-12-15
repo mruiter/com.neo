@@ -13,7 +13,7 @@ class KeyFob_RS01Z extends LoggingZwaveDevice {
     // register device capabilities
     this.registerCapability('measure_battery', 'BATTERY');
 
-    this.registerCapability('alarm_sos', 'NOTIFICATION', {
+    this.registerCapability('alarm_emergency', 'NOTIFICATION', {
       get: 'NOTIFICATION_GET',
       getOpts: {
         getOnOnline: true,
@@ -23,7 +23,7 @@ class KeyFob_RS01Z extends LoggingZwaveDevice {
         'Notification Type': 'Emergency',
       }),
       report: 'NOTIFICATION_REPORT',
-      reportParser: report => {
+      reportParser: (report) => {
         if (report && report['Notification Type'] === 'Emergency') {
           if (report['Event'] === 1) {
             this.emit('EmergencyTrigger');
@@ -32,9 +32,8 @@ class KeyFob_RS01Z extends LoggingZwaveDevice {
           if (report['Event'] === 0) return false;
         }
         return null;
-      }
+      },
     });
-
 
     // Register Flow card trigger
     const EmergencyFlowTrigger = this.homey.flow.getDeviceTriggerCard('alarm_sos');

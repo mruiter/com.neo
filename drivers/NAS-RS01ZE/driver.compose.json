@@ -39,7 +39,7 @@
       {
         "id": "sensor",
         "capabilities": [
-          "alarm_sos",
+          "alarm_emergency",
           "alarm_battery"
         ],
         "options": {

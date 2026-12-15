@@ -17,21 +17,21 @@ class Wallplug_WR01Z extends LoggingZwaveDevice {
     const createMeterOptions = ({ scale, scaleBits10, scaleBit2 }) => ({
       getParserV4: () => ({
         'Sensor Type': 'Electric meter',
-        'Properties1': {
-          'Scale': scale,
-        }
+        Properties1: {
+          Scale: scale,
+        },
       }),
-      reportParserV4: report => {
+      reportParserV4: (report) => {
         const properties1 = report?.Properties1;
         const properties2 = report?.Properties2;
         if (
-          properties2?.['Scale bits 10'] === scaleBits10 &&
-          properties1?.['Scale bit 2'] === scaleBit2
+          properties2?.['Scale bits 10'] === scaleBits10
+          && properties1?.['Scale bit 2'] === scaleBit2
         ) {
           return report['Meter Value (Parsed)'];
         }
         return null;
-      }
+      },
     });
 
     this.registerCapability('measure_power', 'METER', createMeterOptions({
@@ -67,7 +67,7 @@ class Wallplug_WR01Z extends LoggingZwaveDevice {
       card.registerRunListener(runListener);
     };
 
-    registerActionCard('WR01Z_reset_meter', async args => {
+    registerActionCard('WR01Z_reset_meter', async (args) => {
       try {
         const result = await args.device.node.CommandClass.COMMAND_CLASS_METER.METER_RESET({});
         if (result !== 'TRANSMIT_COMPLETE_OK') throw new Error(result);

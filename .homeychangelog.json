@@ -46,5 +46,9 @@
   },
   "3.0.17": {
     "en": "Catch unacknowlege setting push so app doesnt crash"
+  },
+  "3.0.18": {
+    "en": "Flow actions now control the selected device; no more negative lux values; new lux report threshold for PIR V4 (NAS-PD07ZE); SOS button shows its alarm state; PIR V1 sensitivity default fixed; missing translations added",
+    "nl": "Flow-acties sturen nu het gekozen apparaat aan; geen negatieve lux-waarden meer; nieuwe lux-rapportagedrempel voor PIR V4 (NAS-PD07ZE); SOS-knop toont zijn alarmstatus; standaardgevoeligheid PIR V1 hersteld; ontbrekende vertalingen toegevoegd"
   }
 }
