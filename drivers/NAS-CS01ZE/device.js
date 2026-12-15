@@ -16,10 +16,10 @@ class CurtainController_CS01ZE extends LoggingZwaveDevice {
     this.registerCapability('onoff', 'SWITCH_BINARY');
 
     // update onoff to reflect the reported curtain state
-    this.registerReportListener('SWITCH_MULTILEVEL', 'SWITCH_MULTILEVEL_REPORT', report => {
-      if (report && report.hasOwnProperty('Current Value (Raw)')) {
+    this.registerReportListener('SWITCH_MULTILEVEL', 'SWITCH_MULTILEVEL_REPORT', (report) => {
+      if (report && 'Current Value (Raw)' in report) {
         this.setCapabilityValue('onoff', report['Current Value (Raw)'][0] > 0).catch(this.error);
-      } else if (report && report.hasOwnProperty('Value (Raw)')) {
+      } else if (report && 'Value (Raw)' in report) {
         this.setCapabilityValue('onoff', report['Value (Raw)'][0] > 0).catch(this.error);
       }
     });

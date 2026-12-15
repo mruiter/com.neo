@@ -1,0 +1,7 @@
+{
+  "extends": "athom",
+  "rules": {
+    "linebreak-style": "off",
+    "camelcase": "off"
+  }
+}
